@@ -2,32 +2,30 @@
 <html>
 <head>
     <title>Edit Author</title>
+    <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
+<div style="max-width:800px;margin:auto;">
 
 <h1>Edit Author</h1>
 
-<%
-    com.myapp.bookstore.model.Author a =
-            (com.myapp.bookstore.model.Author) request.getAttribute("author");
-%>
+<form method="post" action="/authors/edit/${author.id}">
 
-<form method="post" action="/authors/edit/<%= a.getId() %>">
+    <label>Name:</label>
+    <input type="text" name="name" value="${author.name}" />
 
-    Name:
-    <input type="text" name="name" value="<%= a.getName() %>" /><br><br>
+    <label>Birthdate:</label>
+    <input type="date" name="birthdate" value="${author.birthdate}" />
 
-    Birthdate:
-    <input type="date" name="birthdate" value="<%= a.getBirthdate() %>" /><br><br>
-
-    Nationality:
-    <input type="text" name="nationality" value="<%= a.getNationality() %>" /><br><br>
+    <label>Nationality:</label>
+    <input type="text" name="nationality" value="${author.nationality}" />
 
     <button type="submit">Update</button>
 </form>
 
 <br>
-<a href="/authors">Back to List</a>
+<a href="/authors">← Back to list</a>
 
+</div>
 </body>
 </html>

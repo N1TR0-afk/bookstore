@@ -1,15 +1,19 @@
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
 <html>
 <head>
     <title>Authors</title>
+    <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
+<div style="max-width:800px;margin:auto;">
 
 <h1>Authors</h1>
 
-<a href="/authors/create">Create New Author</a>
+<a href="/authors/create">+ Create Author</a>
+<br><br>
 
-<table border="1" cellpadding="5">
+<table>
     <tr>
         <th>ID</th>
         <th>Name</th>
@@ -18,30 +22,23 @@
         <th>Actions</th>
     </tr>
 
-    <%
-        java.util.List<com.myapp.bookstore.model.Author> authors =
-                (java.util.List<com.myapp.bookstore.model.Author>) request.getAttribute("authors");
-
-        for (com.myapp.bookstore.model.Author a : authors) {
-    %>
+    <c:forEach var="a" items="${authors}">
         <tr>
-            <td><%= a.getId() %></td>
-            <td><%= a.getName() %></td>
-            <td><%= a.getBirthdate() %></td>
-            <td><%= a.getNationality() %></td>
+            <td>${a.id}</td>
+            <td>${a.name}</td>
+            <td>${a.birthdate}</td>
+            <td>${a.nationality}</td>
             <td>
-                <a href="/authors/edit/<%= a.getId() %>">Edit</a>
+                <a href="/authors/edit/${a.id}">Edit</a>
 
-                <form action="/authors/delete/<%= a.getId() %>" method="post" style="display:inline;">
+                <form method="post" action="/authors/delete/${a.id}" class="action-buttons">
                     <button type="submit">Delete</button>
                 </form>
             </td>
         </tr>
-    <%
-        }
-    %>
-
+    </c:forEach>
 </table>
 
+</div>
 </body>
 </html>

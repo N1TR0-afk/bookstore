@@ -2,42 +2,37 @@
 <html>
 <head>
     <title>Categories</title>
+    <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-
+<div style="max-width:800px;margin:auto;">
 <h1>Categories</h1>
 
-<a href="/categories/create">Create New Category</a>
+<a href="/categories/create">+ Create Category</a>
+<br><br>
 
-<table border="1" cellpadding="5">
+<table>
     <tr>
         <th>ID</th>
         <th>Name</th>
         <th>Actions</th>
     </tr>
 
-    <%
-        java.util.List<com.myapp.bookstore.model.Category> categories =
-                (java.util.List<com.myapp.bookstore.model.Category>) request.getAttribute("categories");
-
-        for (com.myapp.bookstore.model.Category c : categories) {
-    %>
+    <c:forEach var="c" items="${categories}">
         <tr>
-            <td><%= c.getId() %></td>
-            <td><%= c.getName() %></td>
+            <td>${c.id}</td>
+            <td>${c.name}</td>
             <td>
-                <a href="/categories/edit/<%= c.getId() %>">Edit</a>
+                <a href="/categories/edit/${c.id}">Edit</a>
 
-                <form action="/categories/delete/<%= c.getId() %>" method="post" style="display:inline;">
+                <form method="post" action="/categories/delete/${c.id}" class="action-buttons">
                     <button type="submit">Delete</button>
                 </form>
             </td>
         </tr>
-    <%
-        }
-    %>
-
+    </c:forEach>
 </table>
 
+</div>
 </body>
 </html>

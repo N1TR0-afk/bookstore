@@ -2,14 +2,17 @@
 <html>
 <head>
     <title>Books</title>
+    <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
+<div style="max-width:800px;margin:auto;">
 
 <h1>Books</h1>
 
-<a href="/books/create">Create New Book</a>
+<a href="/books/create">+ Create Book</a>
+<br><br>
 
-<table border="1" cellpadding="5">
+<table>
     <tr>
         <th>ID</th>
         <th>Title</th>
@@ -20,32 +23,26 @@
         <th>Actions</th>
     </tr>
 
-    <%
-        java.util.List<com.myapp.bookstore.model.Book> books =
-                (java.util.List<com.myapp.bookstore.model.Book>) request.getAttribute("books");
-
-        for (com.myapp.bookstore.model.Book b : books) {
-    %>
+    <c:forEach var="b" items="${books}">
         <tr>
-            <td><%= b.getId() %></td>
-            <td><%= b.getTitle() %></td>
-            <td><%= b.getAuthor() != null ? b.getAuthor().getName() : "" %></td>
-            <td><%= b.getCategory() != null ? b.getCategory().getName() : "" %></td>
-            <td><%= b.getPublished_date() %></td>
-            <td><%= b.getIsbn() %></td>
+            <td>${b.id}</td>
+            <td>${b.title}</td>
+            <td>${b.author.name}</td>
+            <td>${b.category.name}</td>
+            <td>${b.published_date}</td>
+            <td>${b.isbn}</td>
             <td>
-                <a href="/books/edit/<%= b.getId() %>">Edit</a>
+                <a href="/books/edit/${b.id}">Edit</a>
 
-                <form action="/books/delete/<%= b.getId() %>" method="post" style="display:inline;">
+                <form method="post" action="/books/delete/${b.id}" class="action-buttons">
                     <button type="submit">Delete</button>
                 </form>
             </td>
         </tr>
-    <%
-        }
-    %>
+    </c:forEach>
 
 </table>
 
+</div>
 </body>
 </html>

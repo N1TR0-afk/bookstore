@@ -2,56 +2,44 @@
 <html>
 <head>
     <title>Create Book</title>
+    <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
+<div style="max-width:800px;margin:auto;">
 
 <h1>Create Book</h1>
 
 <form method="post" action="/books/create">
 
-    Title: <input type="text" name="title" /><br><br>
+    <label>Title:</label>
+    <input type="text" name="title" />
 
-    Author:
+    <label>Author:</label>
     <select name="author.id">
-        <%
-            java.util.List<com.myapp.bookstore.model.Author> authors =
-                    (java.util.List<com.myapp.bookstore.model.Author>) request.getAttribute("authors");
-
-            for (com.myapp.bookstore.model.Author a : authors) {
-        %>
-            <option value="<%= a.getId() %>"><%= a.getName() %></option>
-        <%
-            }
-        %>
+        <c:forEach var="a" items="${authors}">
+            <option value="${a.id}">${a.name}</option>
+        </c:forEach>
     </select>
-    <br><br>
 
-    Category:
+    <label>Category:</label>
     <select name="category.id">
-        <%
-            java.util.List<com.myapp.bookstore.model.Category> categories =
-                    (java.util.List<com.myapp.bookstore.model.Category>) request.getAttribute("categories");
-
-            for (com.myapp.bookstore.model.Category c : categories) {
-        %>
-            <option value="<%= c.getId() %>"><%= c.getName() %></option>
-        <%
-            }
-        %>
+        <c:forEach var="c" items="${categories}">
+            <option value="${c.id}">${c.name}</option>
+        </c:forEach>
     </select>
-    <br><br>
 
-    Published Date:
-    <input type="date" name="published_date" /><br><br>
+    <label>Published Date:</label>
+    <input type="date" name="published_date" />
 
-    ISBN:
-    <input type="text" name="isbn" /><br><br>
+    <label>ISBN:</label>
+    <input type="text" name="isbn" />
 
     <button type="submit">Save</button>
 </form>
 
 <br>
-<a href="/books">Back to List</a>
+<a href="/books">← Back to list</a>
 
+</div>
 </body>
 </html>

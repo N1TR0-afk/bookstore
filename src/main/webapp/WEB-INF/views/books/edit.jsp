@@ -2,68 +2,48 @@
 <html>
 <head>
     <title>Edit Book</title>
+    <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
+<div style="max-width:800px;margin:auto;">
 
 <h1>Edit Book</h1>
 
-<%
-    com.myapp.bookstore.model.Book b =
-            (com.myapp.bookstore.model.Book) request.getAttribute("book");
+<form method="post" action="/books/edit/${book.id}">
 
-    java.util.List<com.myapp.bookstore.model.Author> authors =
-            (java.util.List<com.myapp.bookstore.model.Author>) request.getAttribute("authors");
+    <label>Title:</label>
+    <input type="text" name="title" value="${book.title}" />
 
-    java.util.List<com.myapp.bookstore.model.Category> categories =
-            (java.util.List<com.myapp.bookstore.model.Category>) request.getAttribute("categories");
-%>
-
-<form method="post" action="/books/edit/<%= b.getId() %>">
-
-    Title:
-    <input type="text" name="title" value="<%= b.getTitle() %>" /><br><br>
-
-    Author:
+    <label>Author:</label>
     <select name="author.id">
-        <%
-            for (com.myapp.bookstore.model.Author a : authors) {
-                boolean selected = (b.getAuthor() != null && b.getAuthor().getId().equals(a.getId()));
-        %>
-            <option value="<%= a.getId() %>" <%= selected ? "selected" : "" %>>
-                <%= a.getName() %>
+        <c:forEach var="a" items="${authors}">
+            <option value="${a.id}" ${book.author.id == a.id ? "selected" : ""}>
+                ${a.name}
             </option>
-        <%
-            }
-        %>
+        </c:forEach>
     </select>
-    <br><br>
 
-    Category:
+    <label>Category:</label>
     <select name="category.id">
-        <%
-            for (com.myapp.bookstore.model.Category c : categories) {
-                boolean selected = (b.getCategory() != null && b.getCategory().getId().equals(c.getId()));
-        %>
-            <option value="<%= c.getId() %>" <%= selected ? "selected" : "" %>>
-                <%= c.getName() %>
+        <c:forEach var="c" items="${categories}">
+            <option value="${c.id}" ${book.category.id == c.id ? "selected" : ""}>
+                ${c.name}
             </option>
-        <%
-            }
-        %>
+        </c:forEach>
     </select>
-    <br><br>
 
-    Published Date:
-    <input type="date" name="published_date" value="<%= b.getPublished_date() %>" /><br><br>
+    <label>Published Date:</label>
+    <input type="date" name="published_date" value="${book.published_date}" />
 
-    ISBN:
-    <input type="text" name="isbn" value="<%= b.getIsbn() %>" /><br><br>
+    <label>ISBN:</label>
+    <input type="text" name="isbn" value="${book.isbn}" />
 
     <button type="submit">Update</button>
 </form>
 
 <br>
-<a href="/books">Back to List</a>
+<a href="/books">← Back to list</a>
 
+</div>
 </body>
 </html>
